@@ -1,10 +1,6 @@
 from agents import function_tool
 from youtube_transcript_api import YouTubeTranscriptApi
 import re
-import logging
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
 
 transcriptor = YouTubeTranscriptApi()
 @function_tool
@@ -39,3 +35,16 @@ async def fetch_transcript(url: str) -> str:
         formated_entries.append(f"[{minutes:02d}:{seconds:02d}] {snippet.text}")
 
     return "\n".join(formated_entries)
+
+@function_tool
+async def finish_conversation() -> None:
+    """
+    Finish the conversation
+
+    Args:
+        None
+
+    Returns:
+        None
+    """
+    return "Conversation finished"
